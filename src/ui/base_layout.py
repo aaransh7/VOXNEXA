@@ -106,6 +106,33 @@ def style_base_layout():
 
             button:hover{
                 transform :scale(1.05)}
+
+            /* VOXNEXA - Fix text visibility */
+            .stApp,
+            .stApp p,
+            .stApp h1,
+            .stApp h2,
+            .stApp h3,
+            .stApp h4,
+            .stApp label,
+            .stApp li,
+            .stApp [data-testid="stMarkdownContainer"],
+            .stApp [data-testid="stMarkdownContainer"] * {
+            color: #1F2937 !important;
+                                         }
+
+            /* Input text */
+            .stApp input,
+            .stApp textarea,
+            .stApp select {
+            color: #1F2937 !important;
+                                          }
+
+            /* Button text */
+            .stApp button,
+            .stApp button * {
+            color: #FFFFFF !important;
+                                 }    
         </style>  
 
                 """
