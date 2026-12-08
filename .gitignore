@@ -1,9 +1,27 @@
-venv/
-.venv/
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Virtual environments
+venv/
+venv313/
+.venv/
+
+# Environment variables and secrets
 .env
-.cache/
+.streamlit/
+
+# IDE settings
 .vscode/
+
+# Python distribution
+dist/
+build/
+*.egg-info/
+
+# Log files
+*.log
+
+# OS files
 .DS_Store
 Thumbs.db
