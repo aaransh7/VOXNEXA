@@ -1,7 +1,7 @@
 from src.database.config import supabase
 import bcrypt
 
-
+import numpy as np
 
 def hash_pass(pwd):
     return bcrypt.hashpw(pwd.encode(), bcrypt.gensalt()).decode()
@@ -37,8 +37,30 @@ def get_all_students():
     response = supabase.table('students').select("*").execute()
     return response.data
 
+
 def create_student(new_name, face_embedding=None, voice_embedding=None):
-    data = {'name': new_name, 'face_embedding':face_embedding, "voice_embedding": voice_embedding}
+    existing_students = get_all_students()
+
+    if face_embedding is not None:
+        new_embedding = np.array(face_embedding)
+
+        for student in existing_students:
+            old_embedding = student.get("face_embedding")
+
+            if old_embedding:
+                distance = np.linalg.norm(
+                    np.array(old_embedding) - new_embedding
+                )
+
+                if distance <= 0.45:
+                    return None
+
+    data = {
+        'name': new_name,
+        'face_embedding': face_embedding,
+        'voice_embedding': voice_embedding
+    }
+
     response = supabase.table('students').insert(data).execute()
     return response.data
 

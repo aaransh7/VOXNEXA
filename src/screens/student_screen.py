@@ -32,6 +32,7 @@ def student_dashboard():
 
     c1, c2 =st.columns(2)
     with c1:
+
         st.header('Your Enrolled Subjects')
     with c2:
         if st.button('Enroll in Subject', type='primary', width='stretch'):
@@ -169,6 +170,10 @@ def student_screen():
                                 voice_emb = get_voice_embedding(audio_data.read())
 
                             response_data = create_student(new_name, face_embedding=face_emb, voice_embedding=voice_emb)
+                            if response_data is None:
+                                st.error("This face is already registered! Please login using FaceID.")
+                                st.stop()
+
 
                             if response_data:
                             
