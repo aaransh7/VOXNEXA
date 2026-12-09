@@ -132,7 +132,35 @@ def style_base_layout():
             .stApp button,
             .stApp button * {
             color: #FFFFFF !important;
-                                 }    
+                                 } 
+
+            /* Fix input field visibility */
+            .stApp input,
+            .stApp textarea,
+            .stApp [data-baseweb="input"] input,
+            .stApp [data-baseweb="base-input"] input {
+            background-color: #FFFFFF !important;
+            color: #1F2937 !important;
+            -webkit-text-fill-color: #1F2937 !important;
+            caret-color: #2563EB !important;
+            opacity: 1 !important;
+                                }
+
+            /* Placeholder visibility */
+            .stApp input::placeholder,
+            .stApp textarea::placeholder {
+            color: #6B7280 !important;
+            -webkit-text-fill-color: #6B7280 !important;
+            opacity: 1 !important;
+                   }
+
+            /* Input border */
+            .stApp [data-baseweb="input"],
+            .stApp [data-baseweb="base-input"] {
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 8px !important;
+                                         }                        
         </style>  
 
                 """
